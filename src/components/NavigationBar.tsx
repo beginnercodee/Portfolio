@@ -33,6 +33,17 @@ export default function NavigationBar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   // O(1) toggle execution
   const toggleMenu = useCallback(() => {
     setIsOpen((prev) => !prev);
@@ -50,6 +61,7 @@ export default function NavigationBar() {
   return (
     <>
       <motion.nav 
+        aria-label="Main navigation"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
@@ -70,7 +82,7 @@ export default function NavigationBar() {
             <Link href="/#services" className="hover:text-primary transition-colors">services</Link>
             <Link href="/#experience" className="hover:text-primary transition-colors">experience</Link>
             <Link href="/logs" className="hover:text-glow-green text-glow-green/80 flex items-center gap-1 transition-colors group">
-              <span className="w-1.5 h-1.5 rounded-full bg-glow-green/50 group-hover:bg-glow-green animate-pulse" />
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-glow-green/50 group-hover:bg-glow-green animate-pulse" />
               logs
             </Link>
           </div>
@@ -118,7 +130,7 @@ export default function NavigationBar() {
               className="flex items-center justify-center p-2 rounded-md border border-white/10 bg-white/5 text-secondary hover:text-glow-green transition-colors"
               aria-label="Search"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
             <button 
               type="button"
@@ -127,9 +139,9 @@ export default function NavigationBar() {
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
             >
-              <div className={cn("w-6 h-0.5 bg-primary rounded-full transition-transform duration-300 origin-center", isOpen ? "translate-y-[8px] rotate-45" : "")} />
-              <div className={cn("w-6 h-0.5 bg-primary rounded-full transition-opacity duration-300", isOpen ? "opacity-0" : "opacity-100")} />
-              <div className={cn("w-6 h-0.5 bg-primary rounded-full transition-transform duration-300 origin-center", isOpen ? "-translate-y-[8px] -rotate-45" : "")} />
+              <div aria-hidden="true" className={cn("w-6 h-0.5 bg-primary rounded-full transition-transform duration-300 origin-center", isOpen ? "translate-y-[8px] rotate-45" : "")} />
+              <div aria-hidden="true" className={cn("w-6 h-0.5 bg-primary rounded-full transition-opacity duration-300", isOpen ? "opacity-0" : "opacity-100")} />
+              <div aria-hidden="true" className={cn("w-6 h-0.5 bg-primary rounded-full transition-transform duration-300 origin-center", isOpen ? "-translate-y-[8px] -rotate-45" : "")} />
             </button>
           </div>
         </div>
@@ -137,12 +149,14 @@ export default function NavigationBar() {
 
       {/* Mobile Menu Overlay (Pre-rendered for O(1) mounting) */}
       <div 
+        aria-hidden={!isOpen}
+        aria-label="Mobile navigation"
         className={cn(
           "fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden h-screen w-screen border-b border-glow-green/20 transition-all duration-300 ease-out",
-          isOpen ? "opacity-100 pointer-events-auto translate-y-0" : "opacity-0 pointer-events-none -translate-y-8"
+          isOpen ? "visible opacity-100 pointer-events-auto translate-y-0" : "invisible opacity-0 pointer-events-none -translate-y-8"
         )}
       >
-        <div className="absolute inset-0 bg-glow-green/5 blur-3xl opacity-20 pointer-events-none" />
+        <div aria-hidden="true" className="absolute inset-0 bg-glow-green/5 blur-3xl opacity-20 pointer-events-none" />
         <Link href="/#about" onClick={closeMenu} className="font-display uppercase tracking-[0.2em] text-2xl text-secondary hover:text-glow-green transition-all">About</Link>
         <Link href="/#services" onClick={closeMenu} className="font-display uppercase tracking-[0.2em] text-2xl text-secondary hover:text-glow-green transition-all">Services</Link>
         <Link href="/#experience" onClick={closeMenu} className="font-display uppercase tracking-[0.2em] text-2xl text-secondary hover:text-glow-green transition-all">Experience</Link>
@@ -158,9 +172,9 @@ export default function NavigationBar() {
         >
           [ Download CV ]
         </a>
-        <div className="w-12 h-px bg-white/10 my-1" />
+        <div aria-hidden="true" className="w-12 h-px bg-white/10 my-1" />
         <Link href="/logs" onClick={closeMenu} className="font-display uppercase tracking-[0.2em] text-xl text-glow-green hover:text-white transition-all flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-glow-green animate-pulse" />
+          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-glow-green animate-pulse" />
           Execution Logs
         </Link>
       </div>
