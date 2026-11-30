@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 interface Props {
   isOpen: boolean;
@@ -12,10 +13,26 @@ interface Props {
  * terminal-style success headers, and session-closing trigger buttons.
  */
 export default function ThankYouOverlay({ isOpen, onClose }: Props) {
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="thank-you-title"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -23,16 +40,17 @@ export default function ThankYouOverlay({ isOpen, onClose }: Props) {
         >
           {/* Animated SVG Checkmark */}
           <motion.div
-            initial={{ scale: 0 }}
+            aria-hidden="true"
+            initial={{ scale: shouldReduceMotion ? 1 : 0 }}
             animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            transition={shouldReduceMotion ? { duration: 0.1 } : { type: "spring", stiffness: 200, damping: 20 }}
             className="w-32 h-32 mb-12"
           >
-            <svg viewBox="0 0 100 100" className="w-full h-full">
+            <svg aria-hidden="true" viewBox="0 0 100 100" className="w-full h-full">
               <motion.circle
-                initial={{ strokeDasharray: 300, strokeDashoffset: 300 }}
+                initial={{ strokeDasharray: 300, strokeDashoffset: shouldReduceMotion ? 0 : 300 }}
                 animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 1, ease: "easeOut" }}
+                transition={{ duration: shouldReduceMotion ? 0.1 : 1, ease: "easeOut" }}
                 cx="50"
                 cy="50"
                 r="45"
@@ -41,9 +59,9 @@ export default function ThankYouOverlay({ isOpen, onClose }: Props) {
                 strokeWidth="4"
               />
               <motion.path
-                initial={{ strokeDasharray: 100, strokeDashoffset: 100 }}
+                initial={{ strokeDasharray: 100, strokeDashoffset: shouldReduceMotion ? 0 : 100 }}
                 animate={{ strokeDashoffset: 0 }}
-                transition={{ duration: 0.5, delay: 1 }}
+                transition={{ duration: shouldReduceMotion ? 0.1 : 0.5, delay: shouldReduceMotion ? 0 : 1 }}
                 d="M 30,50 L 45,65 L 75,35"
                 fill="none"
                 stroke="#39ff14"
@@ -56,18 +74,19 @@ export default function ThankYouOverlay({ isOpen, onClose }: Props) {
           </motion.div>
 
           <motion.h2
-            initial={{ y: 20, opacity: 0 }}
+            id="thank-you-title"
+            initial={{ y: shouldReduceMotion ? 0 : 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.5 }}
+            transition={{ delay: shouldReduceMotion ? 0 : 1.5 }}
             className="font-display text-4xl md:text-6xl text-glow-green mb-4 tracking-tighter mix-blend-screen"
           >
             PAYLOAD_DELIVERED.
           </motion.h2>
 
           <motion.p
-            initial={{ y: 20, opacity: 0 }}
+            initial={{ y: shouldReduceMotion ? 0 : 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.7 }}
+            transition={{ delay: shouldReduceMotion ? 0 : 1.7 }}
             className="font-mono text-sm text-secondary max-w-md mx-auto mb-12 leading-relaxed"
           >
             Connection established successfully. I will initiate contact within 24 hours.
@@ -75,9 +94,10 @@ export default function ThankYouOverlay({ isOpen, onClose }: Props) {
 
           <motion.button
             type="button"
+            autoFocus
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 2 }}
+            transition={{ delay: shouldReduceMotion ? 0 : 2 }}
             onClick={onClose}
             aria-label="Close session"
             className="uppercase tracking-widest text-xs font-mono font-bold text-glow-green border border-glow-green/30 px-6 py-4 rounded hover:bg-glow-green hover:text-black transition-all"

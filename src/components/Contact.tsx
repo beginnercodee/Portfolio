@@ -75,7 +75,7 @@ export default function Contact() {
       <ThankYouOverlay isOpen={isOverlayOpen} onClose={() => setIsOverlayOpen(false)} />
       
       {/* Background Glow Spotlight */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+      <div aria-hidden="true" className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
         <div className="absolute w-[80vw] md:w-[60vw] h-[80vw] md:h-[60vw] bg-glow-green rounded-full blur-[100px] md:blur-[150px] opacity-10 mix-blend-screen" />
         <div className="absolute w-[60vw] md:w-[40vw] h-[60vw] md:h-[40vw] bg-glow-silver rounded-full blur-[80px] md:blur-[120px] opacity-20 mix-blend-screen" />
       </div>
@@ -121,7 +121,7 @@ export default function Contact() {
           />
           
           {submitError && (
-            <div className="font-mono text-xs text-red-500 mt-2 px-2 bg-red-500/10 py-2 border border-red-500/20 rounded">
+            <div role="alert" className="font-mono text-xs text-red-500 mt-2 px-2 bg-red-500/10 py-2 border border-red-500/20 rounded">
               &gt; error: {submitError}
             </div>
           )}
@@ -151,7 +151,7 @@ export default function Contact() {
         >
           {/* Header */}
           <div className="flex bg-[#1A1A1A] border-b border-surface px-4 py-3 items-center gap-2">
-            <div className="flex gap-2">
+            <div aria-hidden="true" className="flex gap-2">
               <div className="w-2.5 md:w-3 h-2.5 md:h-3 rounded-full bg-red-500/80" />
               <div className="w-2.5 md:w-3 h-2.5 md:h-3 rounded-full bg-yellow-500/80" />
               <div className="w-2.5 md:w-3 h-2.5 md:h-3 rounded-full bg-green-500/80" />
@@ -184,12 +184,12 @@ export default function Contact() {
               >
                 {emailCopied ? (
                   <>
-                    <Check className="w-3 h-3 text-glow-green animate-scale" />
+                    <Check aria-hidden="true" className="w-3 h-3 text-glow-green animate-scale" />
                     <span className="text-glow-green font-bold">[ COPIED! ]</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3 h-3 opacity-70" />
+                    <Copy aria-hidden="true" className="w-3 h-3 opacity-70" />
                     <span>[ COPY ]</span>
                   </>
                 )}
@@ -200,7 +200,7 @@ export default function Contact() {
                 <span className="text-glow-green font-bold">jamal@sys</span>:
                 <span className="text-blue-400">~/portfolio</span>$
               </div>
-              <span className="w-1.5 md:w-2 h-3 md:h-4 bg-glow-green animate-pulse inline-block align-middle" />
+              <span aria-hidden="true" className="w-1.5 md:w-2 h-3 md:h-4 bg-glow-green animate-pulse inline-block align-middle" />
             </div>
           </div>
         </motion.div>
@@ -212,9 +212,10 @@ export default function Contact() {
           href="https://github.com/beginnercodee" 
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="GitHub profile beginnercodee"
           className="flex flex-col items-center justify-center p-6 rounded-xl border border-white/10 bg-black/40 hover:bg-glow-green/10 hover:border-glow-green/50 text-secondary hover:text-glow-green hover:-translate-y-2 hover:shadow-[0_10px_30px_-10px_rgba(57,255,20,0.3)] transition-all duration-300 group"
         >
-          <Github className="w-8 h-8 mb-4 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
+          <Github aria-hidden="true" className="w-8 h-8 mb-4 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
           <span className="font-mono text-sm tracking-widest uppercase">github://</span>
           <span className="font-sans font-bold text-white group-hover:text-glow-green mt-1">beginnercodee</span>
         </a>
@@ -223,9 +224,10 @@ export default function Contact() {
           href="https://www.linkedin.com/in/jamal-nadeem/" 
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn profile jamal-nadeem"
           className="flex flex-col items-center justify-center p-6 rounded-xl border border-white/10 bg-black/40 hover:bg-glow-green/10 hover:border-glow-green/50 text-secondary hover:text-glow-green hover:-translate-y-2 hover:shadow-[0_10px_30px_-10px_rgba(57,255,20,0.3)] transition-all duration-300 group"
         >
-          <Linkedin className="w-8 h-8 mb-4 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
+          <Linkedin aria-hidden="true" className="w-8 h-8 mb-4 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
           <span className="font-mono text-sm tracking-widest uppercase">linkedin://</span>
           <span className="font-sans font-bold text-white group-hover:text-glow-green mt-1">in/jamal-nadeem</span>
         </a>
@@ -234,9 +236,10 @@ export default function Contact() {
           href="https://x.com/Nadeem7Jamal" 
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="X profile @Nadeem7Jamal"
           className="flex flex-col items-center justify-center p-6 rounded-xl border border-white/10 bg-black/40 hover:bg-glow-green/10 hover:border-glow-green/50 text-secondary hover:text-glow-green hover:-translate-y-2 hover:shadow-[0_10px_30px_-10px_rgba(57,255,20,0.3)] transition-all duration-300 group"
         >
-          <Twitter className="w-8 h-8 mb-4 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
+          <Twitter aria-hidden="true" className="w-8 h-8 mb-4 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
           <span className="font-mono text-sm tracking-widest uppercase">x://</span>
           <span className="font-sans font-bold text-white group-hover:text-glow-green mt-1">@Nadeem7Jamal</span>
         </a>
