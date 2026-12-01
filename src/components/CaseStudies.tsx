@@ -31,11 +31,11 @@ const caseStudies = [
  */
 export default function CaseStudies() {
   return (
-    <section id="case-studies" className="max-w-[1440px] mx-auto py-12 md:py-20 px-6 md:px-12 z-30 relative">
+    <section id="case-studies" aria-label="Case Studies and ROI Architecture" className="max-w-[1440px] mx-auto py-12 md:py-20 px-6 md:px-12 z-30 relative">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-12 gap-4">
         <div>
           <div className="flex items-center gap-2 font-mono text-xs text-glow-green uppercase tracking-widest mb-2">
-            <Terminal className="w-3.5 h-3.5" />
+            <Terminal aria-hidden="true" className="w-3.5 h-3.5" />
             <span>ROI_ARCHITECTURE // VERIFIED METRICS</span>
           </div>
           <h2 className="font-display text-3xl md:text-4xl text-primary opacity-90 uppercase tracking-widest hover:text-glow-green hover:opacity-100 transition-all duration-500 cursor-pointer">
@@ -49,7 +49,7 @@ export default function CaseStudies() {
           className="font-mono text-xs text-secondary hover:text-glow-green flex items-center gap-1 transition-colors w-max"
         >
           <span>view_all_case_studies</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
         </Link>
       </div>
 
@@ -68,7 +68,7 @@ export default function CaseStudies() {
               className="group block bg-surface/70 border border-glow-green/30 rounded-2xl p-6 sm:p-8 md:p-10 transition-all duration-500 hover:border-glow-green hover:shadow-[0_0_35px_rgba(57,255,20,0.15)] hover:bg-white/[0.03] relative overflow-hidden"
             >
               {/* Subtle ambient hover flare */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-glow-green/10 rounded-full blur-[70px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              <div aria-hidden="true" className="absolute top-0 right-0 w-64 h-64 bg-glow-green/10 rounded-full blur-[70px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
               <div className="flex flex-col lg:flex-row gap-6 md:gap-8 items-start lg:items-center justify-between relative z-10">
                 
@@ -109,9 +109,9 @@ export default function CaseStudies() {
 
                   {/* Interactive Navigation Button on Hover */}
                   <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-glow-green/40 bg-glow-green/10 text-glow-green group-hover:bg-glow-green group-hover:text-black font-mono text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-[0_0_15px_rgba(57,255,20,0.1)] group-hover:shadow-[0_0_20px_rgba(57,255,20,0.4)]">
-                    <Sparkles className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100" />
+                    <Sparkles aria-hidden="true" className="w-3.5 h-3.5 opacity-80 group-hover:opacity-100" />
                     <span>READ CASE STUDY</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
 

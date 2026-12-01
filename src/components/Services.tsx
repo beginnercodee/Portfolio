@@ -27,7 +27,7 @@ const services = [
  */
 export default function Services() {
   return (
-    <section id="services" className="px-6 md:px-12 py-16 md:py-24 max-w-[1440px] mx-auto z-30 relative">
+    <section id="services" aria-label="Services and Capabilities" className="px-6 md:px-12 py-16 md:py-24 max-w-[1440px] mx-auto z-30 relative">
       <h2 className="font-display text-3xl md:text-4xl text-primary mb-12 md:mb-16 opacity-80 uppercase tracking-widest text-center md:text-left hover:text-glow-green hover:opacity-100 transition-all duration-500 cursor-pointer">
         SERVICES / CAPABILITIES
       </h2>
@@ -52,7 +52,7 @@ export default function Services() {
                 </li>
               ))}
             </ul>
-            <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-glow-green/10 rounded-full blur-2xl group-hover:bg-glow-green/20 transition-all pointer-events-none" />
+            <div aria-hidden="true" className="absolute -bottom-10 -right-10 w-32 h-32 bg-glow-green/10 rounded-full blur-2xl group-hover:bg-glow-green/20 transition-all pointer-events-none" />
           </ScrollFade>
         ))}
       </div>
