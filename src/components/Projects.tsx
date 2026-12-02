@@ -75,7 +75,7 @@ export default function Projects() {
   }, [selectedCategory]);
 
   return (
-    <section id="projects" className="px-6 md:px-12 py-16 md:py-24 max-w-[1440px] mx-auto z-30 relative">
+    <section id="projects" aria-label="Selected Works and Projects" className="px-6 md:px-12 py-16 md:py-24 max-w-[1440px] mx-auto z-30 relative">
       <ProjectCursor />
       
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
@@ -89,7 +89,7 @@ export default function Projects() {
         </div>
 
         {/* Cyber Category Tab Switcher */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md">
+        <div role="group" aria-label="Filter projects by category" className="flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md">
           {categories.map((tab) => {
             const isActive = selectedCategory === tab.id;
             const Icon = tab.icon;
@@ -106,7 +106,7 @@ export default function Projects() {
                 }`}
                 aria-label={`Filter by ${tab.label}`}
               >
-                <Icon className={`w-3.5 h-3.5 transition-colors ${isActive ? "text-glow-green" : "text-secondary group-hover:text-white"}`} />
+                <Icon aria-hidden="true" className={`w-3.5 h-3.5 transition-colors ${isActive ? "text-glow-green" : "text-secondary group-hover:text-white"}`} />
                 <span>[ {tab.label} ]</span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-sans ${
                   isActive ? "bg-glow-green/20 text-glow-green font-bold" : "bg-white/5 text-secondary/60 group-hover:text-secondary"
@@ -130,7 +130,7 @@ export default function Projects() {
             {/* Added data attribute and custom cursor wrapper */}
             <div data-project-id={idx} className="relative aspect-[4/5] md:aspect-[4/3] bg-base border border-surface md:hover:border-glow-green/30 md:hover:shadow-[0_0_30px_rgba(57,255,20,0.1)] overflow-hidden group rounded-2xl md:cursor-none transition-all duration-500">
               {/* Added subtle glow on hover */}
-              <div className="absolute inset-0 bg-glow-green/20 opacity-0 md:group-hover:opacity-10 blur-3xl transition-opacity duration-700 z-10 pointer-events-none" />
+              <div aria-hidden="true" className="absolute inset-0 bg-glow-green/20 opacity-0 md:group-hover:opacity-10 blur-3xl transition-opacity duration-700 z-10 pointer-events-none" />
 
               {/* Project Image */}
               <Image
@@ -155,7 +155,7 @@ export default function Projects() {
                       className="font-mono text-[10px] md:text-xs flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/20 px-2.5 py-1.5 rounded-sm hover:border-glow-green hover:text-glow-green opacity-90 hover:opacity-100 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.5)] hover:shadow-[0_0_12px_rgba(57,255,20,0.25)] group/gh"
                       title="View Source Code"
                     >
-                      <Github className="w-3.5 h-3.5 text-secondary group-hover/gh:text-glow-green transition-colors" />
+                      <Github aria-hidden="true" className="w-3.5 h-3.5 text-secondary group-hover/gh:text-glow-green transition-colors" />
                       <span className="hidden sm:inline-block">[ CODE ]</span>
                     </a>
                   )}
@@ -168,7 +168,7 @@ export default function Projects() {
                       aria-label={`${proj.title} Live Application`}
                       className="font-mono text-[10px] md:text-xs flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/20 px-2.5 sm:px-3 py-1.5 rounded-sm hover:border-glow-green hover:text-glow-green opacity-90 hover:opacity-100 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.5)] hover:shadow-[0_0_12px_rgba(57,255,20,0.25)] group/btn"
                     >
-                      <span className="opacity-0 group-hover/btn:opacity-100 transition-opacity -mr-1 hidden md:inline-block">⚡ </span>
+                      <span aria-hidden="true" className="opacity-0 group-hover/btn:opacity-100 transition-opacity -mr-1 hidden md:inline-block">⚡ </span>
                       <span className="group-hover/btn:hidden">[ LIVE ]</span>
                       <span className="hidden group-hover/btn:inline-block">EXECUTE SYS</span>
                     </a>
@@ -178,7 +178,7 @@ export default function Projects() {
                       aria-label={`${proj.title} Details`}
                       className="font-mono text-[10px] md:text-xs flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/20 px-2.5 sm:px-3 py-1.5 rounded-sm hover:border-glow-green hover:text-glow-green opacity-90 hover:opacity-100 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.5)] hover:shadow-[0_0_12px_rgba(57,255,20,0.25)] group/btn"
                     >
-                      <span className="opacity-0 group-hover/btn:opacity-100 transition-opacity -mr-1 hidden md:inline-block">⚡ </span>
+                      <span aria-hidden="true" className="opacity-0 group-hover/btn:opacity-100 transition-opacity -mr-1 hidden md:inline-block">⚡ </span>
                       <span className="group-hover/btn:hidden">[ LOG ]</span>
                       <span className="hidden group-hover/btn:inline-block">VIEW DATA</span>
                     </Link>
@@ -189,7 +189,7 @@ export default function Projects() {
                   {proj.title}
                 </h3>
                 <p className="font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-glow-green mb-3 md:mb-5 flex items-center gap-2 drop-shadow-md">
-                  <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-glow-green animate-pulse shrink-0" /> {proj.tech}
+                  <span aria-hidden="true" className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-glow-green animate-pulse shrink-0" /> {proj.tech}
                 </p>
 
                 {/* Description - always visible on mobile, hover-only on desktop */}
