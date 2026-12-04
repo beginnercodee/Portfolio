@@ -318,6 +318,8 @@ cd Portfolio
 
 ### 2. Install Dependencies
 ```bash
+npm ci
+# or
 npm install
 # or
 pnpm install
