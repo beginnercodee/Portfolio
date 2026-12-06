@@ -184,6 +184,9 @@ export default function SystemStatusFooter() {
           <span aria-hidden="true" className="w-2 h-2 rounded-full bg-glow-green shadow-[0_0_8px_rgba(57,255,20,0.8)] animate-pulse shrink-0" />
           SYSTEM: ONLINE
         </span>
+        <span className="hidden xl:inline-flex items-center border-l border-white/10 pl-4">
+          &copy; {new Date().getFullYear()} JAMAL NADEEM
+        </span>
         <span className="hidden lg:inline-flex items-center gap-2 border-l border-white/10 pl-4 whitespace-nowrap">
           NODE: {mounted ? location : "---"}
         </span>
