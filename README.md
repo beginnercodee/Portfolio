@@ -244,7 +244,7 @@ Portfolio/
 │   ├── og-image.jpg            # OpenGraph social share card
 │   ├── profile.jpg             # Author profile photograph
 │   ├── resume.md               # Raw markdown formatted resume file
-│   └── resume.pdf              # Downloadable official Curriculum Vitae
+│   └── Jamal_Nadeem_Resume.pdf # Downloadable official Curriculum Vitae
 ├── src/
 │   ├── app/                    # Next.js App Router entry points
 │   │   ├── api/

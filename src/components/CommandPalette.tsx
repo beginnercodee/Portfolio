@@ -109,7 +109,7 @@ export default function CommandPalette() {
       desc: "View and download official Curriculum Vitae (PDF)",
       icon: <FileText className="w-4 h-4 text-glow-green" />,
       action: () => {
-        window.open("/resume.pdf", "_blank");
+        window.open("/Jamal_Nadeem_Resume.pdf", "_blank");
         setIsOpen(false);
       },
     },

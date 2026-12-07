@@ -48,7 +48,7 @@ export default function Hero() {
                 alt="Jamal Nadeem" 
                 fill
                 priority
-                className="absolute w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 opacity-95 group-hover:opacity-100 object-top"
+                className="absolute w-full h-full object-cover transition-all duration-700 opacity-95 group-hover:opacity-100 object-top"
                 sizes="(max-width: 768px) 128px, 160px"
                 onError={() => setImgError(true)}
               />
@@ -164,7 +164,7 @@ export default function Hero() {
         >
           {/* View Resume in new tab */}
           <a
-            href="/resume.pdf"
+            href="/Jamal_Nadeem_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View resume in new tab (PDF)"
@@ -178,7 +178,7 @@ export default function Hero() {
 
           {/* Direct ATS Download button */}
           <a
-            href="/resume.pdf"
+            href="/Jamal_Nadeem_Resume.pdf"
             download="Jamal_Nadeem_Resume.pdf"
             aria-label="Download resume as PDF"
             className="group px-4 py-2 rounded-full border border-glow-green/30 bg-glow-green/10 hover:bg-glow-green hover:text-black text-glow-green font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 shadow-[0_0_15px_rgba(57,255,20,0.15)] hover:shadow-[0_0_25px_rgba(57,255,20,0.4)] select-none"

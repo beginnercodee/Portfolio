@@ -252,13 +252,13 @@ export default function TerminalOverlay() {
             "• AI Resume Tailor: AI-Powered ATS Resume Engine (Next.js 16, TypeScript, Gemini API, jsPDF)",
             "  - Dynamic resume parser & ATS optimizer generating real-time job-aligned formatted PDF exports.",
             "",
-            "[ PDF DOWNLOAD ]: Opening /resume.pdf in new tab...",
+            "[ PDF DOWNLOAD ]: Opening /Jamal_Nadeem_Resume.pdf in new tab...",
             "============================================================="
           ];
           setLogs(newLogs);
           printLinesSlowly(lines);
           setTimeout(() => {
-            window.open("/resume.pdf", "_blank");
+            window.open("/Jamal_Nadeem_Resume.pdf", "_blank");
           }, 1500);
           return;
         }
@@ -386,7 +386,7 @@ export default function TerminalOverlay() {
         setLogs(newLogs);
         printLinesSlowly(cvSummaryLines);
         setTimeout(() => {
-          window.open("/resume.pdf", "_blank");
+          window.open("/Jamal_Nadeem_Resume.pdf", "_blank");
         }, 800);
         return;
 

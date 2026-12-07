@@ -100,7 +100,7 @@ export default function NavigationBar() {
             <Link href="/#case-studies" className="hover:text-primary transition-colors">case studies</Link>
             <Link href="/#skills" className="hover:text-primary transition-colors">skills</Link>
             <a 
-              href="/resume.pdf"
+              href="/Jamal_Nadeem_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View and download Curriculum Vitae (PDF)"
@@ -164,9 +164,8 @@ export default function NavigationBar() {
         <Link href="/#case-studies" onClick={closeMenu} className="font-display uppercase tracking-[0.2em] text-2xl text-secondary hover:text-glow-green transition-all">Case Studies</Link>
         <Link href="/#skills" onClick={closeMenu} className="font-display uppercase tracking-[0.2em] text-2xl text-secondary hover:text-glow-green transition-all">Skills</Link>
         <a 
-          href="/resume.pdf" 
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/Jamal_Nadeem_Resume.pdf" 
+          download="Jamal_Nadeem_Resume.pdf"
           onClick={closeMenu} 
           className="px-6 py-2 rounded-full border border-glow-green bg-glow-green/10 text-glow-green font-mono text-sm tracking-widest uppercase hover:bg-glow-green hover:text-black transition-all"
         >
