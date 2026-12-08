@@ -67,12 +67,15 @@ export default function TerminalOverlay() {
     endOfLogsRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [logs]);
 
-  // Hotkey listener (Ctrl + `)
+  // Hotkey listener (Ctrl + ` and Escape)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.key === '`') {
         e.preventDefault();
         setIsOpen(prev => !prev);
+      }
+      if (e.key === "Escape") {
+        setIsOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -576,12 +579,15 @@ export default function TerminalOverlay() {
         className="fixed bottom-16 md:bottom-14 right-6 md:right-8 z-[60] bg-black/80 backdrop-blur-md border border-surface p-3 rounded-full hover:border-glow-green hover:text-glow-green hover:shadow-[0_0_20px_rgba(57,255,20,0.3)] transition-all group"
         aria-label="Open Terminal OS"
       >
-        <TerminalIcon className="w-5 h-5 opacity-70 group-hover:opacity-100" />
+        <TerminalIcon aria-hidden="true" className="w-5 h-5 opacity-70 group-hover:opacity-100" />
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="JN OS Terminal"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
@@ -592,11 +598,11 @@ export default function TerminalOverlay() {
             <div className="w-full max-w-4xl h-[80vh] bg-[#0A0A0A] border border-glow-green/30 rounded-xl overflow-hidden shadow-[0_0_50px_rgba(57,255,20,0.1)] flex flex-col relative" onClick={() => !isPrinting && inputRef.current?.focus()}>
 
               {/* Scanline Overlay Effect */}
-              <div className="absolute inset-0 pointer-events-none z-20 opacity-5 bg-[linear-gradient(transparent_50%,rgba(0,0,0,1)_50%)] bg-[length:100%_4px] mix-blend-overlay" />
+              <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-20 opacity-5 bg-[linear-gradient(transparent_50%,rgba(0,0,0,1)_50%)] bg-[length:100%_4px] mix-blend-overlay" />
 
               {/* Terminal Header */}
               <div className="flex bg-[#111] border-b border-white/10 px-4 py-3 items-center justify-between z-30">
-                <div className="flex gap-2">
+                <div aria-hidden="true" className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/80 cursor-pointer hover:bg-red-400" onClick={() => setIsOpen(false)} />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/80 cursor-pointer hover:bg-yellow-400" onClick={() => setIsOpen(false)} />
                   <div className="w-3 h-3 rounded-full bg-green-500/80 cursor-pointer hover:bg-green-400" onClick={() => setIsOpen(false)} />
@@ -610,13 +616,13 @@ export default function TerminalOverlay() {
                   aria-label="Close Terminal OS"
                   className="text-secondary hover:text-white"
                 >
-                  <X className="w-4 h-4" />
+                  <X aria-hidden="true" className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Terminal Body */}
               <div className="flex-1 p-6 font-mono text-sm overflow-y-auto z-30 scrollbar-thin scrollbar-thumb-glow-green/20">
-                <div className="flex flex-col gap-2">
+                <div role="log" aria-live="polite" className="flex flex-col gap-2">
                   {logs.map((log) => (
                     <div
                       key={log.id}
@@ -646,7 +652,7 @@ export default function TerminalOverlay() {
                     autoComplete="off"
                     disabled={isPrinting}
                   />
-                  {!isPrinting && <span className="w-2 h-4 bg-glow-green animate-pulse inline-block" />}
+                  {!isPrinting && <span aria-hidden="true" className="w-2 h-4 bg-glow-green animate-pulse inline-block" />}
                 </form>
               </div>
             </div>

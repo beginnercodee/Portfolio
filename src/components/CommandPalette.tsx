@@ -315,6 +315,7 @@ export default function CommandPalette() {
         <>
           {/* Backdrop */}
           <motion.div
+            aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -324,6 +325,9 @@ export default function CommandPalette() {
 
           {/* Palette Modal */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
             initial={{ opacity: 0, scale: 0.95, y: -20, x: "-50%" }}
             animate={{ opacity: 1, scale: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, scale: 0.95, y: -20, x: "-50%" }}
@@ -332,7 +336,7 @@ export default function CommandPalette() {
           >
             {/* Input Header */}
             <div className="flex items-center gap-3 px-4 py-4 border-b border-white/5 bg-white/[0.02]">
-              <Search className="w-5 h-5 text-glow-green opacity-70" />
+              <Search aria-hidden="true" className="w-5 h-5 text-glow-green opacity-70" />
               <input
                 ref={inputRef}
                 value={query}
@@ -384,7 +388,7 @@ export default function CommandPalette() {
                         </span>
                       )}
                     </div>
-                    <ArrowRight className={cn(
+                    <ArrowRight aria-hidden="true" className={cn(
                       "w-4 h-4 transition-all shrink-0",
                       index === selectedIndex ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 group-hover:opacity-50 group-hover:translate-x-0"
                     )} />
