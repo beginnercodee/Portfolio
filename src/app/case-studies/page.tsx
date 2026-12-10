@@ -26,11 +26,11 @@ export default function CaseStudiesIndexPage() {
             aria-label="Navigate back to home"
             className="font-mono text-xs text-secondary hover:text-glow-green transition-colors inline-flex items-center gap-1.5 w-max mb-2"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-glow-green" />
+            <ArrowLeft aria-hidden="true" className="w-3.5 h-3.5 text-glow-green" />
             <span>&lt; cd ../home</span>
           </Link>
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-glow-green">
-            <Terminal className="w-3.5 h-3.5" />
+            <Terminal aria-hidden="true" className="w-3.5 h-3.5" />
             <span>ROI_ARCHITECTURE // ARCHIVES</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-white font-extrabold uppercase tracking-tight">
@@ -50,14 +50,14 @@ export default function CaseStudiesIndexPage() {
               aria-label={`Read case study: ${cs.title}`}
               className="group p-6 sm:p-8 md:p-10 border border-white/10 bg-black/40 backdrop-blur-md rounded-2xl hover:border-glow-green/60 hover:bg-white/[0.03] transition-all duration-300 flex flex-col lg:flex-row gap-8 justify-between items-start lg:items-center relative overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
             >
-              <div className="absolute top-0 right-0 w-48 h-48 bg-glow-green/10 rounded-full blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div aria-hidden="true" className="absolute top-0 right-0 w-48 h-48 bg-glow-green/10 rounded-full blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               <div className="flex flex-col gap-4 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                   <span className="px-2.5 py-1 rounded bg-glow-green/10 border border-glow-green/30 text-glow-green font-bold uppercase tracking-wider">
                     {cs.badge}
                   </span>
-                  <span className="text-secondary/60">•</span>
+                  <span aria-hidden="true" className="text-secondary/60">•</span>
                   <span className="text-glow-silver">{cs.clientContext.industry}</span>
                 </div>
 
@@ -99,7 +99,7 @@ export default function CaseStudiesIndexPage() {
 
                 <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-glow-green/40 bg-glow-green/10 text-glow-green group-hover:bg-glow-green group-hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300">
                   <span>READ CASE STUDY</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </div>
             </Link>
