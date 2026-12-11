@@ -98,12 +98,12 @@ export default function ShareCaseStudyButton({
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-glow-green" />
+            <Check aria-hidden="true" className="w-3.5 h-3.5 text-glow-green" />
             <span>COPIED [✓]</span>
           </>
         ) : (
           <>
-            <Share2 className="w-3.5 h-3.5" />
+            <Share2 aria-hidden="true" className="w-3.5 h-3.5" />
             <span>SHARE</span>
           </>
         )}
@@ -126,12 +126,12 @@ export default function ShareCaseStudyButton({
     >
       {copied ? (
         <>
-          <Check className="w-4 h-4 text-glow-green shrink-0 animate-bounce" />
+          <Check aria-hidden="true" className="w-4 h-4 text-glow-green shrink-0 animate-bounce" />
           <span className="text-glow-green font-bold">LINK COPIED [✓]</span>
         </>
       ) : (
         <>
-          <Share2 className="w-4 h-4 transition-transform duration-300 group-hover:scale-110 shrink-0 text-glow-green" />
+          <Share2 aria-hidden="true" className="w-4 h-4 transition-transform duration-300 group-hover:scale-110 shrink-0 text-glow-green" />
           <span className="group-hover:text-white transition-colors">[ SHARE LINK ]</span>
         </>
       )}

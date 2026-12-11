@@ -54,6 +54,7 @@ export default function DownloadCaseStudyPdfButton({
         type="button"
         onClick={handleDownload}
         disabled={isGenerating}
+        aria-busy={isGenerating}
         aria-label={
           isGenerating
             ? "Exporting case study PDF"
@@ -66,17 +67,17 @@ export default function DownloadCaseStudyPdfButton({
       >
         {isGenerating ? (
           <>
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <Loader2 aria-hidden="true" className="w-3.5 h-3.5 animate-spin" />
             <span>EXPORTING...</span>
           </>
         ) : isDownloaded ? (
           <>
-            <Check className="w-3.5 h-3.5 text-glow-green" />
+            <Check aria-hidden="true" className="w-3.5 h-3.5 text-glow-green" />
             <span>DOWNLOADED</span>
           </>
         ) : (
           <>
-            <FileDown className="w-3.5 h-3.5" />
+            <FileDown aria-hidden="true" className="w-3.5 h-3.5" />
             <span>PDF EXPORT</span>
           </>
         )}
@@ -89,6 +90,7 @@ export default function DownloadCaseStudyPdfButton({
       type="button"
       onClick={handleDownload}
       disabled={isGenerating}
+      aria-busy={isGenerating}
       aria-label={
         isGenerating
           ? "Exporting case study PDF briefing"
@@ -99,21 +101,21 @@ export default function DownloadCaseStudyPdfButton({
       title="Download Case Study as PDF"
       className="group relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border border-glow-green/40 bg-black/60 backdrop-blur-md text-glow-green hover:bg-glow-green hover:text-black font-mono text-xs sm:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-[0_0_20px_rgba(57,255,20,0.15)] hover:shadow-[0_0_25px_rgba(57,255,20,0.5)] disabled:opacity-60 cursor-pointer overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-glow-green/10 via-glow-green/20 to-glow-green/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-glow-green/10 via-glow-green/20 to-glow-green/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
       {isGenerating ? (
         <>
-          <Loader2 className="w-4 h-4 animate-spin text-glow-green group-hover:text-black shrink-0" />
+          <Loader2 aria-hidden="true" className="w-4 h-4 animate-spin text-glow-green group-hover:text-black shrink-0" />
           <span>COMPILING_VECTOR_PDF...</span>
         </>
       ) : isDownloaded ? (
         <>
-          <Check className="w-4 h-4 text-glow-green group-hover:text-black shrink-0" />
+          <Check aria-hidden="true" className="w-4 h-4 text-glow-green group-hover:text-black shrink-0" />
           <span>PDF_SAVED [✓]</span>
         </>
       ) : (
         <>
-          <FileDown className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 shrink-0" />
+          <FileDown aria-hidden="true" className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 shrink-0" />
           <span>[ DOWNLOAD PDF BRIEFING ]</span>
         </>
       )}
