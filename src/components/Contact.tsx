@@ -95,6 +95,7 @@ export default function Contact() {
           <input 
             type="text" 
             name="name"
+            autoComplete="name"
             aria-label="Your name"
             placeholder="your.name" 
             className="w-full bg-transparent border-b border-surface !text-glow-green font-sans p-3 md:p-4 focus:outline-none focus:border-glow-green focus:shadow-[0_4px_15px_-3px_rgba(57,255,20,0.3)] transition-all placeholder:text-secondary/50 text-sm md:text-base disabled:opacity-50" 
@@ -104,6 +105,7 @@ export default function Contact() {
           <input 
             type="email" 
             name="email"
+            autoComplete="email"
             aria-label="Your email address"
             placeholder="your.email@domain.com" 
             className="w-full bg-transparent border-b border-surface !text-glow-green font-sans p-3 md:p-4 focus:outline-none focus:border-glow-green focus:shadow-[0_4px_15px_-3px_rgba(57,255,20,0.3)] transition-all placeholder:text-secondary/50 text-sm md:text-base disabled:opacity-50" 
