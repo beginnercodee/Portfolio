@@ -138,6 +138,7 @@ export default function NavigationBar() {
               onClick={toggleMenu}
               aria-label="Toggle Menu"
               aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
               <div aria-hidden="true" className={cn("w-6 h-0.5 bg-primary rounded-full transition-transform duration-300 origin-center", isOpen ? "translate-y-[8px] rotate-45" : "")} />
               <div aria-hidden="true" className={cn("w-6 h-0.5 bg-primary rounded-full transition-opacity duration-300", isOpen ? "opacity-0" : "opacity-100")} />
@@ -149,6 +150,7 @@ export default function NavigationBar() {
 
       {/* Mobile Menu Overlay (Pre-rendered for O(1) mounting) */}
       <div 
+        id="mobile-navigation"
         aria-hidden={!isOpen}
         aria-label="Mobile navigation"
         className={cn(
