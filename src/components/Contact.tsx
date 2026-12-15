@@ -184,6 +184,9 @@ export default function Contact() {
                 title="Copy email address to clipboard"
                 aria-label={emailCopied ? "Email address copied to clipboard" : "Copy email address to clipboard"}
               >
+                <span className="sr-only" aria-live="polite" aria-atomic="true">
+                  {emailCopied ? "Email address copied to clipboard" : ""}
+                </span>
                 {emailCopied ? (
                   <>
                     <Check aria-hidden="true" className="w-3 h-3 text-glow-green animate-scale" />
