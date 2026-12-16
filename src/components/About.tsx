@@ -11,6 +11,9 @@ export default function About() {
       <AboutTerminal />
       
       <div className="flex flex-col justify-center font-sans text-body-sm text-secondary space-y-6 leading-relaxed">
+        <h2 className="font-display text-2xl md:text-3xl text-white tracking-tight">
+          ABOUT ME
+        </h2>
         <ScrollFade x={20}>
           <p>
             Computer Science graduate from Sir Syed University of Engineering & Technology (SSUET). <span className="text-primary font-medium">I don&apos;t just write code; I architect solutions.</span>
