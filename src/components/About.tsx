@@ -31,6 +31,15 @@ export default function About() {
             Whether it&apos;s a production full-stack application, an autonomous voice agent, or complex CRM pipelines powered by Python, n8n, and GoHighLevel, I deliver digital infrastructure that works flawlessly.
           </p>
         </ScrollFade>
+
+        <ScrollFade x={20} delay={0.6}>
+          <a
+            href="#contact"
+            className="inline-flex font-mono text-xs tracking-widest text-glow-green hover:text-white transition-colors"
+          >
+            LET&apos;S BUILD SOMETHING TOGETHER &rarr;
+          </a>
+        </ScrollFade>
       </div>
     </section>
   );
