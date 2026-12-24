@@ -196,7 +196,7 @@ export default function SystemStatusFooter() {
             target="_blank" 
             rel="noopener noreferrer"
             aria-label={`View live deployment commit ${buildInfo.hash} on GitHub`}
-            className="hidden sm:inline-flex items-center gap-2 opacity-70 hover:opacity-100 hover:text-white transition-opacity border-l border-white/10 pl-4 whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-2 opacity-70 hover:opacity-100 hover:text-white focus-visible:opacity-100 focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow-green transition-opacity border-l border-white/10 pl-4 whitespace-nowrap"
             title="View Live Deployment Commit"
           >
             BUILD_{buildInfo.hash} <span className="text-glow-green/80 whitespace-nowrap">{"// DEPLOYED "}{buildInfo.timeAgo}</span>
