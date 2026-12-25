@@ -388,3 +388,17 @@ This project is open-source software licensed under the **[MIT License](LICENSE)
 <div align="center">
   <sub>Built with ⚡ and precision by <a href="https://github.com/beginnercodee">Jamal Nadeem</a>. // END OF TRANSMISSION</sub>
 </div>
+
+### Updating the résumé
+
+Edit `public/resume.md` as the source text, then regenerate the one-page PDF
+with Python, ReportLab and Carlito fonts:
+
+```bash
+python scripts/generate_resume.py
+```
+
+When needed, set `CARLITO_DIR` to your installed Carlito TTF directory. The
+script preserves the existing PDF URL and fails if the content no longer
+fits a page. Review the rendered PDF, the homepage experience/project copy,
+and the terminal CV/project summaries together before publishing.

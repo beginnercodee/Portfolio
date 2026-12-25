@@ -5,7 +5,7 @@ const experiences = [
     id: "team-lead-crm-ai",
     role: "Team Lead, CRM & Agentic AI Department",
     meta: "[master] EditVista Ltd // Mar 2026 — Present",
-    desc: "Lead a department building intelligent agentic workflows and CRM pipelines. Built 50+ production automations using n8n and GoHighLevel (GHL), and direct voice agent projects integrating OpenAI, Gemini, OpenRouter, and Nvidia open-source models.",
+    desc: "Lead a department building intelligent agentic workflows and CRM pipelines. Built 200+ production automations using n8n and GoHighLevel (GHL), and direct voice agent projects integrating OpenAI, Gemini, OpenRouter, and Nvidia open-source models.",
   }, 
   {
     id: "agentic-ai-intern",
@@ -23,7 +23,7 @@ const experiences = [
     id: "bs-computer-science",
     role: "BS in Computer Science (CGPA: 3.26)",
     meta: "[academics] Sir Syed University of Engineering & Technology (SSUET)",
-    desc: "Graduated with honors in algorithmic systems and distributed software. Architected CodeSprint (AI Competitive Programming Platform) as Final Year Project, selected as an ASPIRE Pakistan Startup Hub finalist.",
+    desc: "Co-built CodeSprint as the final year project, contributing frontend, backend and documentation. Selected among the top four winners of ASPIRE Pakistan’s National Idea Bank IV (2026).",
   },
 ];
 

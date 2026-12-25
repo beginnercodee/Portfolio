@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ScrollScale } from "./animations/ScrollScale";
 import ProjectCursor from "./animations/ProjectCursor";
 import Link from "next/link";
-import { Github, Filter, Sparkles, Layers } from "lucide-react";
+import { Github, Filter, Sparkles, Layers, BookOpen } from "lucide-react";
 
 interface Project {
   title: string;
@@ -15,6 +15,7 @@ interface Project {
   image: string;
   link: string;
   github?: string;
+  publication?: string;
 }
 
 const projects: Project[] = [
@@ -22,16 +23,17 @@ const projects: Project[] = [
     title: "CodeSprint.",
     category: "full-stack",
     tech: "Next.js, NestJS, Postgres, Judge0, Gemini API",
-    desc: "AI-powered competitive programming and learning platform featuring real-time code evaluation with Judge0 CE, BullMQ, and Socket.IO. Selected as Finalist at ASPIRE Pakistan Startup Hub.",
+    desc: "AI-powered competitive programming and learning platform featuring real-time code evaluation with Judge0 CE, BullMQ, and Socket.IO. Top-four winner, National Idea Bank IV (ASPIRE Pakistan, 2026).",
     image: "/projects/codesprint.jpg",
     link: "https://code-sprint.com/",
     github: "https://github.com/CodeSprint-ai/Code-Sprint",
+    publication: "https://www.thesesjournal.com/index.php/1/article/view/3184",
   },
   {
     title: "AI Resume Tailor.",
     category: "ai-automation",
     tech: "Next.js 16, TypeScript, Gemini API, Tailwind CSS, jsPDF",
-    desc: "AI-powered ATS resume optimization engine that parses candidate resumes and dynamically aligns keywords, experience, and quantifiable metrics with job descriptions for instant formatted PDF export.",
+    desc: "AI-powered ATS résumé alignment engine using Gemini and formatted PDF export. The public demo uses fictional resumes and job descriptions.",
     image: "/projects/ai-resumetailor.jpg",
     link: "https://ai-resumetailor-sage.vercel.app/",
     github: "https://github.com/beginnercodee/ai-resumetailor",
@@ -40,7 +42,7 @@ const projects: Project[] = [
     title: "Nexium Blog Summarizer.",
     category: "full-stack",
     tech: "Next.js, Supabase, MongoDB, Tailwind CSS",
-    desc: "Full-stack blog summarization platform enabling persistent AI summary retrieval with dual-database architecture storing metadata in MongoDB and content in Supabase.",
+    desc: "Interactive bilingual sample demo with browser-local history. The original Nexium project demonstrates Supabase and MongoDB integration.",
     image: "/projects/nexium-blog.jpg",
     link: "https://nexium-blog-summariser.vercel.app/",
     github: "https://github.com/beginnercodee/Nexium_Jamal_Assign2",
@@ -146,6 +148,19 @@ export default function Projects() {
 
                 {/* Floating Action Links */}
                 <div className="absolute top-6 right-6 md:top-8 md:right-8 z-30 pointer-events-auto flex items-center gap-2">
+                  {proj.publication && (
+                    <a
+                      href={proj.publication}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="CodeSprint research publication"
+                      className="font-mono text-[10px] md:text-xs flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/20 px-2.5 py-1.5 rounded-sm hover:border-glow-green hover:text-glow-green focus-visible:outline focus-visible:outline-glow-green transition-colors"
+                      title="Read the co-authored research paper"
+                    >
+                      <BookOpen aria-hidden="true" className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline-block">[ PAPER ]</span>
+                    </a>
+                  )}
                   {proj.github && (
                     <a
                       href={proj.github}
