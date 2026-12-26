@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 /**
  * Listens for the classic Konami Code key sequence (Up Up Down Down Left Right Left Right B A)
@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
  */
 export default function KonamiCode() {
   const [unlocked, setUnlocked] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -64,19 +65,22 @@ export default function KonamiCode() {
     <AnimatePresence>
       {unlocked && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          role="status"
+          aria-live="polite"
+          aria-label="God Mode unlocked"
+          initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.9 }}
-          transition={{ duration: 0.3 }}
+          exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.9 }}
+          transition={{ duration: shouldReduceMotion ? 0.1 : 0.3 }}
           className="fixed inset-0 z-[999] pointer-events-none flex flex-col items-center justify-center bg-[#050505]/90 backdrop-blur-md"
         >
           {/* Hardware Scanline Overlay */}
-          <div className="absolute inset-0 pointer-events-none z-10 opacity-10 bg-[linear-gradient(transparent_50%,rgba(0,0,0,1)_50%)] bg-[length:100%_4px] mix-blend-overlay" />
+          <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-10 opacity-10 bg-[linear-gradient(transparent_50%,rgba(0,0,0,1)_50%)] bg-[length:100%_4px] mix-blend-overlay" />
           
           <div className="text-glow-green font-mono text-center space-y-6 z-20">
-            <h1 className="text-4xl md:text-7xl font-bold tracking-[0.2em] drop-shadow-[0_0_30px_rgba(57,255,20,0.8)] animate-pulse">
+            <p className="text-4xl md:text-7xl font-bold tracking-[0.2em] drop-shadow-[0_0_30px_rgba(57,255,20,0.8)] animate-pulse">
               GOD MODE
-            </h1>
+            </p>
             <div className="space-y-2 border border-glow-green/30 bg-black/50 p-6 rounded-md">
               <p className="text-sm md:text-lg opacity-90 tracking-widest uppercase">
                 {">"} Root Access Verified

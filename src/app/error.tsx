@@ -24,10 +24,10 @@ export default function ErrorBoundary({
       
       <div className="max-w-2xl w-full z-20 border border-red-600/40 bg-[#0A0A0A] p-6 md:p-10 rounded-lg shadow-[0_0_80px_rgba(255,0,0,0.15)] relative mt-[-10vh]">
         {/* Top Warning Strip */}
-        <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-red-600 via-red-500 to-red-600 rounded-t-lg animate-pulse" />
+        <div aria-hidden="true" className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-red-600 via-red-500 to-red-600 rounded-t-lg animate-pulse" />
         
         <div className="space-y-6">
-          <div className="text-red-500 font-bold text-xl md:text-2xl tracking-widest uppercase">
+          <div role="alert" className="text-red-500 font-bold text-xl md:text-2xl tracking-widest uppercase">
             [ SYSTEM CORE FAILURE: RUNTIME EXCEPTION ]
           </div>
           
