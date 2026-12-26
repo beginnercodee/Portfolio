@@ -23,7 +23,7 @@ const projects: Project[] = [
     title: "CodeSprint.",
     category: "full-stack",
     tech: "Next.js, NestJS, Postgres, Judge0, Gemini API",
-    desc: "AI-powered competitive programming and learning platform featuring real-time code evaluation with Judge0 CE, BullMQ, and Socket.IO. Top-four winner, National Idea Bank IV (ASPIRE Pakistan, 2026).",
+    desc: "AI-powered competitive programming and learning platform featuring real-time code evaluation with Judge0 CE, BullMQ, and Socket.IO. First place, National Idea Bank IV (ASPIRE Pakistan, 2026).",
     image: "/projects/codesprint.jpg",
     link: "https://code-sprint.com/",
     github: "https://github.com/CodeSprint-ai/Code-Sprint",

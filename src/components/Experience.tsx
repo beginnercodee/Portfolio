@@ -23,7 +23,7 @@ const experiences = [
     id: "bs-computer-science",
     role: "BS in Computer Science (CGPA: 3.26)",
     meta: "[academics] Sir Syed University of Engineering & Technology (SSUET)",
-    desc: "Co-built CodeSprint as the final year project, contributing frontend, backend and documentation. Selected among the top four winners of ASPIRE Pakistan’s National Idea Bank IV (2026).",
+    desc: "Co-built CodeSprint as the final year project, contributing frontend, backend and documentation. CodeSprint won first place at ASPIRE Pakistan’s National Idea Bank IV (2026).",
   },
 ];
 

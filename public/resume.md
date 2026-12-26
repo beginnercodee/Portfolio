@@ -2,7 +2,7 @@
 +92 332 0212439 | jamalnadeem2004@gmail.com | [LinkedIn](https://www.linkedin.com/in/jamal-nadeem/) | [GitHub](https://github.com/beginnercodee) | [Portfolio](https://jamalnadeem.com/)
 
 ## SUMMARY
-AI automation and full-stack engineer with a BS in Computer Science and production experience across Next.js, NestJS and the MERN stack. Lead a CRM & Agentic AI department, having built 200+ production automations with n8n and GoHighLevel. Develop LLM integrations, voice agents, APIs and reliable backend workflows. Co-built CodeSprint, an AI-powered competitive programming platform and National Idea Bank IV top-four winner.
+AI automation and full-stack engineer with a BS in Computer Science and production experience across Next.js, NestJS and the MERN stack. Lead a CRM & Agentic AI department, having built 200+ production automations with n8n and GoHighLevel. Develop LLM integrations, voice agents, APIs and reliable backend workflows. Co-built CodeSprint, an AI-powered competitive programming platform that won first place at National Idea Bank IV.
 
 ## EDUCATION
 **Sir Syed University of Engineering and Technology, Karachi** | 2022 – 2026
@@ -30,7 +30,7 @@ Intermediate
 **[CodeSprint](https://code-sprint.com/) — AI-Powered Competitive Programming & Learning Platform**
 - Co-built the platform using Next.js, NestJS, PostgreSQL, Judge0 CE, Gemini, BullMQ and Socket.IO for real-time code evaluation and learning.
 - Contributed frontend, backend and architecture documentation as part of a four-person team under faculty supervision.
-- Selected among the top four winners of ASPIRE Pakistan’s National Idea Bank IV (2026).
+- First place, National Idea Bank IV (ASPIRE Pakistan, 2026).
 
 ## RESEARCH PUBLICATION
 - Co-authored [Code Sprint: An Interactive Learning Platform for Competitive Programming](https://www.thesesjournal.com/index.php/1/article/view/3184), Spectrum of Engineering Sciences, 4(6), 1183–1189, June 2026.
