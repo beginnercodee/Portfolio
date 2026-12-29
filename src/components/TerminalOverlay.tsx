@@ -458,7 +458,7 @@ export default function TerminalOverlay() {
           "=============================================================",
           "1. CodeSprint [LIVE: https://code-sprint.com/]",
           "   • Real-Time AI Competitive Programming Platform",
-          "   • Stack: Next.js, NestJS, Postgres, Judge0 CE, BullMQ, Socket.IO",
+          "   • Stack: Next.js, NestJS, Postgres, Judge0 CE, Bull 4, Socket.IO",
           "   • First place, National Idea Bank IV (ASPIRE Pakistan, 2026).",
           "",
           "2. AI Resume Tailor [LIVE: https://ai-resumetailor-sage.vercel.app/]",
@@ -562,7 +562,9 @@ export default function TerminalOverlay() {
     setLogs(newLogs);
   };
 
-  executeCommandRef.current = executeCommand;
+  useEffect(() => {
+    executeCommandRef.current = executeCommand;
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

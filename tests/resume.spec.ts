@@ -19,6 +19,8 @@ test("CV entry points use the current one-page PDF and Markdown", async ({ page,
   expect(markdown).toContain("First place, National Idea Bank IV (ASPIRE Pakistan, 2026).");
   expect(markdown).not.toMatch(/top[- ]four/i);
   expect(markdown).toContain("browser-local history");
+  expect(markdown).toContain("Bull 4");
+  expect(markdown).not.toContain("BullMQ");
 });
 
 test("portfolio presents consistent achievements and project descriptions", async ({ page }) => {
@@ -30,6 +32,7 @@ test("portfolio presents consistent achievements and project descriptions", asyn
     "href", "https://www.thesesjournal.com/index.php/1/article/view/3184"
   );
   await expect(page.locator("#projects").getByText("browser-local history", { exact: false }).first()).toBeAttached();
+  await expect(page.locator("#projects").getByText("Bull 4", { exact: false }).first()).toBeAttached();
 });
 
 test("terminal résumé and project commands show the first-place award", async ({ page }) => {
@@ -47,5 +50,6 @@ test("terminal résumé and project commands show the first-place award", async 
   await input.fill("projects");
   await input.press("Enter");
   await expect(award).toHaveCount(2);
+  await expect(terminal.getByText("Bull 4", { exact: false }).first()).toBeAttached();
   await expect(terminal.getByText(/top[- ]four/i)).toHaveCount(0);
 });

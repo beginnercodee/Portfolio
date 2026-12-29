@@ -28,7 +28,7 @@ Intermediate
 
 ## FEATURED PROJECT
 **[CodeSprint](https://code-sprint.com/) — AI-Powered Competitive Programming & Learning Platform**
-- Co-built the platform using Next.js, NestJS, PostgreSQL, Judge0 CE, Gemini, BullMQ and Socket.IO for real-time code evaluation and learning.
+- Co-built the platform using Next.js, NestJS, PostgreSQL, Judge0 CE, Gemini, Bull 4 and Socket.IO for real-time code evaluation and learning.
 - Contributed frontend, backend and architecture documentation as part of a four-person team under faculty supervision.
 - First place, National Idea Bank IV (ASPIRE Pakistan, 2026).
 
