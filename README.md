@@ -12,7 +12,7 @@ An interactive portfolio showcasing my work in AI automation, full-stack develop
 - A simulated terminal (Ctrl + backtick), global command palette (Ctrl/Cmd + K), keyboard navigation, and animated UI.
 - Markdown-backed execution logs, public GitHub activity feed, and a contact form powered by Web3Forms.
 
-The terminal and CPU/RAM/latency gauges are visual simulations, not actual shell access or infrastructure monitoring. The activity feed uses public GitHub events when available; if the request fails or returns no usable events, it displays illustrative fallback messages rather than verified recent activity. The displayed GitHub commit reflects the latest `main` commit, not independently verified deployment status.
+The terminal and CPU/RAM/latency gauges are visual simulations, not actual shell access or infrastructure monitoring. The activity feed uses public GitHub events when available; if the request fails or returns no usable events, it shows an unavailable or empty state instead of inventing activity. Event timestamps include their UTC date and time. The displayed GitHub commit reflects the latest `main` commit, not independently verified deployment status.
 
 ## Stack
 
@@ -87,7 +87,7 @@ npx playwright install chromium webkit
 npx playwright test
 ```
 
-Use `npm run start` after a successful build to preview production locally. Playwright starts a local development server and defines desktop Chromium and iPhone Safari/WebKit projects. The two test files cover the homepage, scrolling, telemetry, GitHub feed, mocked contact form, case study navigation/PDF download, résumé links and served file bytes, and consistent award/project information across the site and terminal. The contact test intercepts network submissions to avoid real emails.
+Use `npm run start` after a successful build to preview production locally. Playwright starts a local development server and defines desktop Chromium and iPhone Safari/WebKit projects. The test files cover the homepage, scrolling, telemetry, GitHub feed, mocked contact form, case study navigation/PDF download, résumé links and served file bytes, and consistent award/project information across the site and terminal. The contact test intercepts network submissions to avoid real emails. The public GitHub activity tests mock a real event shape, an API rate-limit response, and an empty response.
 
 ## Maintenance
 

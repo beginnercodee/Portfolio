@@ -91,17 +91,6 @@ test.describe('JN Labs Portfolio - Core Verification', () => {
     await expect(thankYouHeader).toBeVisible();
   });
 
-  test('Live GitHub Terminal fetches or mocks initial boot loop', async ({ page }) => {
-    await page.evaluate(() => window.scrollTo(0, 3000));
-    
-    // Verify the bash header is present
-    await expect(page.locator('text=LIVE_FEED // GITHUB.ACTIVITY')).toBeVisible();
-
-    // Verify terminal pushes a line starting with '> '
-    const terminalLine = page.locator('.text-glow-silver:has-text(">")').first();
-    await expect(terminalLine).toBeVisible();
-  });
-
   test('Case Studies section renders hover navigation and navigates to deep-dive case study', async ({ page }) => {
     // Scroll to Case Studies section
     const caseStudiesSection = page.locator('#case-studies');
