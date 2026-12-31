@@ -12,7 +12,7 @@ An interactive portfolio showcasing my work in AI automation, full-stack develop
 - A simulated terminal (Ctrl + backtick), global command palette (Ctrl/Cmd + K), keyboard navigation, and animated UI.
 - Markdown-backed execution logs, public GitHub activity feed, and a contact form powered by Web3Forms.
 
-The terminal and CPU/RAM/latency gauges are visual simulations, not actual shell access or infrastructure monitoring. The displayed GitHub commit reflects the latest `main` commit, not independently verified deployment status.
+The terminal and CPU/RAM/latency gauges are visual simulations, not actual shell access or infrastructure monitoring. The activity feed uses public GitHub events when available; if the request fails or returns no usable events, it displays illustrative fallback messages rather than verified recent activity. The displayed GitHub commit reflects the latest `main` commit, not independently verified deployment status.
 
 ## Stack
 
@@ -41,6 +41,24 @@ Visit `http://localhost:3000`.
 
 No database is required for the portfolio. GitHub public API requests and the location lookup at ipapi.co depend on internet access and may fall back when blocked or rate-limited. The contact form sends submitted information to Web3Forms; if you fork this project, replace the form's public access key in `src/components/Contact.tsx` with your own configuration. Do not test against the owner's live inbox. Never place private API credentials in browser code or commit local environment files.
 
+## How the application fits together
+
+```mermaid
+flowchart LR
+    A["Next.js pages"] --> B["Homepage sections and client overlays"]
+    A --> C["Case study pages / typed data"]
+    A --> D["Execution logs / local Markdown"]
+    D --> E["GET /api/logs"]
+    E --> F["Command palette and terminal"]
+    B --> G["GitHub public API / IP lookup"]
+    B --> H["Web3Forms contact submission"]
+    C --> I["jsPDF case study download"]
+    J["public/resume.md"] --> K["ReportLab build script"]
+    K --> L["Static résumé PDF"]
+```
+
+The site has no application database or login. Case studies and logs are maintained as content in the repository, while the public GitHub feed and form are optional external integrations.
+
 ## Project structure
 
 ```text
@@ -56,7 +74,8 @@ src/
 content/logs/              # Markdown articles
 public/                    # Assets and résumé source/PDF
 scripts/generate_resume.py # One-page résumé generator
-tests/portfolio.spec.ts    # End-to-end tests
+tests/portfolio.spec.ts    # Core end-to-end tests
+tests/resume.spec.ts       # Résumé and project-content consistency tests
 ```
 
 ## Development and verification
@@ -68,7 +87,7 @@ npx playwright install chromium webkit
 npx playwright test
 ```
 
-Use `npm run start` after a successful build to preview production locally. Playwright starts a local development server and defines desktop Chromium and iPhone Safari/WebKit projects. The suite covers the homepage, scrolling and telemetry rendering, GitHub feed, mocked contact form, and case study PDF download; the contact test intercepts network submissions to avoid real emails.
+Use `npm run start` after a successful build to preview production locally. Playwright starts a local development server and defines desktop Chromium and iPhone Safari/WebKit projects. The two test files cover the homepage, scrolling, telemetry, GitHub feed, mocked contact form, case study navigation/PDF download, résumé links and served file bytes, and consistent award/project information across the site and terminal. The contact test intercepts network submissions to avoid real emails.
 
 ## Maintenance
 
