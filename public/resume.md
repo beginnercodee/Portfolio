@@ -37,7 +37,7 @@ Intermediate
 
 ## OTHER PROJECTS
 - **[AI Resume Tailor](https://ai-resumetailor-sage.vercel.app/)** — ATS-focused résumé alignment with Next.js 16, TypeScript, Gemini and jsPDF; public demo uses fictional CV and job-description samples.
-- **[NexiumQuotes AI Engine](https://nexium-jamal-assign1.vercel.app/)** — AI quote generation with Gemini and Next.js; live topic/category filtering and curated fallback content.
+- **[Nexium Quotes](https://nexium-jamal-assign1.vercel.app/)** — Next.js/TypeScript quote discovery with DummyJSON API, topic/author search and 150 fallback quotes.
 - **[Nexium Summarizer](https://nexium-blog-summariser.vercel.app/)** — Interactive bilingual sample demo with browser-local history; original internship project demonstrates Supabase and MongoDB integrations.
 - **Task Manager Dashboard** — Full-stack task tracker with PHP session authentication and MySQL prepared statements.
 
