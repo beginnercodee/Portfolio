@@ -48,12 +48,12 @@ const projects: Project[] = [
     github: "https://github.com/beginnercodee/Nexium_Jamal_Assign2",
   },
   {
-    title: "NexiumQuotes AI Engine.",
-    category: "ai-automation",
-    tech: "Next.js, Gemini API, Supabase, Tailwind CSS",
-    desc: "Architected an AI-powered content generation engine using the Google Gemini API and Next.js, replacing legacy static datasets with real-time, context-aware dynamic generation.",
+    title: "Nexium Quotes.",
+    category: "full-stack",
+    tech: "Next.js 15, TypeScript, Tailwind CSS, DummyJSON API",
+    desc: "Responsive quote discovery with topic and author search, random quotes, and 150 built-in fallback entries. No account or API key required.",
     image: "/projects/nexium-quotes.jpg",
-    link: "https://nexium-quotes.vercel.app/",
+    link: "https://nexium-jamal-assign1.vercel.app/",
     github: "https://github.com/beginnercodee/Nexium_Jamal_Assign1",
   },
 ];

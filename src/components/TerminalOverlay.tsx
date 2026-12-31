@@ -329,7 +329,7 @@ export default function TerminalOverlay() {
             '    { "name": "CodeSprint", "stack": "Next.js/NestJS/Postgres/Judge0/Gemini", "live": "https://code-sprint.com/" },',
             '    { "name": "AI Resume Tailor", "stack": "Next.js 16/TypeScript/Gemini/jsPDF", "live": "https://ai-resumetailor-sage.vercel.app/" },',
             '    { "name": "Nexium Blog Summarizer", "stack": "Next.js/Supabase/MongoDB/Tailwind", "live": "https://nexium-blog-summariser.vercel.app/" },',
-            '    { "name": "NexiumQuotes AI Engine", "stack": "Next.js/Gemini API/Supabase", "live": "https://nexium-quotes.vercel.app/" }',
+            '    { "name": "Nexium Quotes", "stack": "Next.js 15/TypeScript/Tailwind/DummyJSON", "live": "https://nexium-jamal-assign1.vercel.app/" }',
             "  ]",
             "}"
           ];
@@ -471,10 +471,10 @@ export default function TerminalOverlay() {
           "   • Stack: Next.js, Supabase, MongoDB, Tailwind CSS",
           "   • Repo: https://github.com/beginnercodee/Nexium_Jamal_Assign2",
           "",
-          "4. NexiumQuotes AI Engine [LIVE: https://nexium-quotes.vercel.app/]",
-          "   • Real-Time Dynamic Generative Content Pipeline",
-          "   • Stack: Next.js, Gemini API, Supabase, Tailwind CSS",
-          "   • Repo: https://github.com/beginnercodee/InspireGPT",
+          "4. Nexium Quotes [LIVE: https://nexium-jamal-assign1.vercel.app/]",
+          "   • Public quote API with topic and author search, random quotes, and 150 fallback entries",
+          "   • Stack: Next.js 15, TypeScript, Tailwind CSS, DummyJSON API",
+          "   • Repo: https://github.com/beginnercodee/Nexium_Jamal_Assign1",
           "=============================================================",
           "> Navigating to #projects section..."
         ];
