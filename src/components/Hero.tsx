@@ -44,7 +44,7 @@ export default function Hero() {
           <div className="w-full h-full rounded-full bg-[#111] overflow-hidden relative flex items-center justify-center">
             {!imgError ? (
               <Image 
-                src="/profile.jpg" 
+                src="/profile.jpg?v=2027-01"
                 alt="Jamal Nadeem" 
                 fill
                 priority
